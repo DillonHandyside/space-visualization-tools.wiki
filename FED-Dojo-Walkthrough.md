@@ -3,7 +3,8 @@
 `yarn add three`
 `yarn add fiber`
 `yarn add drei`
-##### App.tsx
+
+_App.tsx_
 ```ts
 import './App.css';
 import { Canvas } from '@react-three/fiber';
@@ -16,8 +17,9 @@ const App = () => {
 	);
 };
 ```
+
 ### Creating the Earth
-##### Earth.tsx
+_Earth.tsx_
 ```ts
 import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from 'three';
@@ -35,7 +37,8 @@ const Earth = () => {
 
 export default Earth;
 ```
-##### App.tsx
+
+_App.tsx_
 ```diff
 import './App.css';
 import { Canvas } from '@react-three/fiber';
@@ -62,7 +65,7 @@ const App = () => {
 
 ### Extra Sauce
 #### Day/Night Cycle Shader
-##### Earth.tsx
+_Earth.tsx_
 ```diff
 import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from 'three';
@@ -93,8 +96,9 @@ const Earth = () => {
 
 export default Earth;
 ```
+
 #### Geostationary Orbit Line
-##### GeoOrbitLineRenderer.constants.tsx
+_GeoOrbitLineRenderer.constants.tsx_
 ```ts
 const EARTH_RADIUS = 6378.137 // earth radius in km
 const GEO_ALTITUDE = EARTH_RADIUS + 35786; // geostationary orbit altitude in km
@@ -102,7 +106,7 @@ const GEO_ALTITUDE = EARTH_RADIUS + 35786; // geostationary orbit altitude in km
 export const GEO_RADIUS = GEO_ALTITUDE / EARTH_RAD;
 export const SEGMENTS = 128;
 ```
-##### GeoOrbitLineRenderer.tsx
+_GeoOrbitLineRenderer.tsx_
 ```ts
 import { Line } from '@react-three.drei';
 import { useMemo } from 'react';
