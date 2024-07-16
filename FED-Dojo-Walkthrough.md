@@ -28,7 +28,7 @@ import earthMap from '../assets/earth.jpeg';
 const Earth = () => {
 	const texture = useLoader(TextureLoader, earthMap);
 	return (
-		<mesh castShadow receiveShadow>
+		<mesh>
 			<sphereGeometry args={[1, 64, 64]} />
 			<meshStandardMaterial map={texture} />
 		</mesh>
@@ -78,7 +78,7 @@ const Earth = () => {
 +	const dayTexture = useLoader(TextureLoader, earthMap);
 +	const nightTexture = useLoader(TextureLoader, earthDarkMap);
 	return (
-		<mesh castShadow receiveShadow>
+		<mesh>
 			<sphereGeometry args={[1, 64, 64]} />
 -			<meshStandardMaterial map={texture} />
 +			<shaderMaterial
