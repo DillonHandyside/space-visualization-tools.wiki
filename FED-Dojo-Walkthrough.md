@@ -1,5 +1,5 @@
 ### Initial Setup
-##### Install Dependencies
+#### Install Dependencies
 `yarn add three`
 `yarn add fiber`
 `yarn add drei`
