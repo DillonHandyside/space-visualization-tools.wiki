@@ -18,7 +18,6 @@ const App = () => {
 };
 ```
 
-<!--- Educational value: creating geometry with textures --->
 ### Creating the Earth
 _Earth.tsx_
 ```ts
@@ -65,16 +64,80 @@ const App = () => {
 };
 ```
 
-<!--- Educational value: raycasting and interacting with 3D objects --->
 ### Satellite Interactivity
 _SatelliteRaycaster.tsx_
 ```ts
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { useCallback, useEffect } from 'react';
+import { useSatelliteContext } from '../../context/useSatelliteContext';
+import { Satellite } from './types';
 
+interface SatelliteRaycasterProps {
+	meshRefs: React.MutableRefObject<THREE.InstancedMesh[]>;
+}
+
+const SatelliteRaycaster = ({ meshRefs }: SatelliteRaycasterProps) => {
+	const { camera, pointer, raycaster, gl } = useThree();
+	const { setHoveredSatellite, setSelectedSatellite } = useSatelliteContext();
+
+	const performRaycast = useCallback(
+		(setSatellite: (satellite: Satellite | null) => void) => {
+			raycaster.setFromCamera(pointer, camera);
+			let found = false;
+
+			{/* loops over the 4 meshRefs (leo, meo, heo and geo) */}
+			for (let i = 0; i < meshRefs.current.length; i++) {
+				const meshRef = meshRefs.current[i];
+				if (meshRef) {
+					{/* raycast happens here */}
+					const intersects = raycaster.intersectObject(meshRef);
+					if (intersects.length > 0) {
+						{/* only need first hit */}
+						const intersectedId = intersects[0].instanceId!;
+						const intersectedSatellite =
+							meshRef.userData.satellites[intersectedId];
+						setSatellite(intersectedSatellite);
+						found = true;
+						break;
+					}
+				}
+			}
+
+			if (!found) {
+				setSatellite(null);
+			}
+		},
+		[camera, meshRefs, pointer, raycaster],
+	);
+
+	{/* perform raycast every frame for hover functionality */}
+	useFrame(() => {
+		performRaycast(setHoveredSatellite);
+	});
+
+	{/* perform raycast onMouseUp (or onMouseDown) for click functionality */}
+	const handleMouseUp = useCallback(() => {
+		performRaycast(setSelectedSatellite);
+	}, [performRaycast, setSelectedSatellite]);
+
+	{/* subscribe/unsubscribe to mouseup */}
+	useEffect(() => {
+		const domElement = gl.domElement;
+		domElement.addEventListener('mouseup', handleMouseUp);
+		return () => {
+			domElement.removeEventListener('mouseup', handleMouseUp);
+		};
+	}, [gl.domElement, handleMouseUp]);
+
+	return null;
+};
+
+export default SatelliteRaycaster;
 ```
 
 
 ### Extra Sauce
-<!--- Educational value: shaders --->
 #### Day/Night Cycle Shader
 _Earth.tsx_
 ```diff
@@ -108,7 +171,6 @@ const Earth = () => {
 export default Earth;
 ```
 
-<!--- Educational value: none really, just cool. Line rendering I guess? --->
 #### Geostationary Orbit Line
 _GeoOrbitLineRenderer.constants.tsx_
 ```ts
