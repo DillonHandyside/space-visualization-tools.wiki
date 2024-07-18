@@ -165,6 +165,8 @@ const SatelliteRaycaster = ({ meshRefs }: SatelliteRaycasterProps) => {
 export default SatelliteRaycaster;
 ```
 
+_Result_
+<img width="1920" alt="image" src="https://github.com/user-attachments/assets/8fbef33b-7d69-4c3f-8c41-228b45ad261b">
 
 ### Extra Sauce
 #### Day/Night Cycle Shader
