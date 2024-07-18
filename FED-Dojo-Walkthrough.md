@@ -1,21 +1,12 @@
 ### Initial Setup
 #### Install Dependencies
-`yarn add three`
-`yarn add fiber`
-`yarn add drei`
+```bash
+cd packages/satellite
+yarn add three @react-three/fiber @react-three/drei @types/three
 
-_App.tsx_
-```ts
-import './App.css';
-import { Canvas } from '@react-three/fiber';
-
-const App = () => {
-	return (
-		<Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
-			<></> {/* only meshes, lights, cameras, etc. allowed here (no HTML elements) */}
-		</Canvas>
-	);
-};
+cd ../..
+yarn install
+yarn dev:satellite
 ```
 
 ### Creating the Earth
@@ -42,8 +33,8 @@ _App.tsx_
 ```diff
 import './App.css';
 import { Canvas } from '@react-three/fiber';
-+ import Earth from './components/Earth';
 + import { OrbitControls } from '@react-three/drei';
++ import Earth from './components/Earth';
 
 const App = () => {
 	return (
@@ -56,13 +47,51 @@ const App = () => {
 +				minDistance={2}
 +				maxDistance={100}
 +				enablePan={false}
-+				minPolarAngle={0}
-+				maxPolarAngle={Math.PI}
 +			/>
 		</Canvas>
 	);
 };
 ```
+_Result_
+<img width="1920" alt="image" src="https://github.com/user-attachments/assets/9e7f336f-4db4-4ff0-9645-ec7e8a04ed64">
+
+### Adding the Satellites
+_App.tsx_
+```diff
+import './App.css';
++ import * as THREE from 'three';
++ import { useRef } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import Earth from './components/Earth';
++ import Satellites from './components/Satellite/Satellites';
++ import { useTLEData } from './hooks/useTLEData';
+
+const App = () => {
++	const meshRefs = useRef<THREE.InstancedMesh[]>([]);
++	const { leoTles, meoTles, heoTles, geoTles } = useTLEData();
+	return (
+		<Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
+			<ambientLight intensity={3} />
+			<Earth />
++			<>
++				<Satellites tles={heoTles!} color="#00FE26" meshRefs={meshRefs} />
++				<Satellites tles={geoTles!} color="#C27B80" meshRefs={meshRefs} />
++				<Satellites tles={meoTles!} color="#BF00BF" meshRefs={meshRefs} />
++				<Satellites tles={leoTles!} color="#59BFFF" meshRefs={meshRefs} />
++			</>
+			<OrbitControls
+				zoomSpeed={0.5}
+				minDistance={2}
+				maxDistance={100}
+				enablePan={false}
+			/>
+		</Canvas>
+	);
+};
+```
+_Result_
+<img width="1920" alt="image" src="https://github.com/user-attachments/assets/ab165b68-952f-4ef6-8ff3-f7f80915a76a">
 
 ### Satellite Interactivity
 _SatelliteRaycaster.tsx_
