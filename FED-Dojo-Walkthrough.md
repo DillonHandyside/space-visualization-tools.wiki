@@ -12,12 +12,13 @@ import { Canvas } from '@react-three/fiber';
 const App = () => {
 	return (
 		<Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
-			<></>
+			<></> {/* only meshes, lights, cameras, etc. allowed here (no HTML elements) */}
 		</Canvas>
 	);
 };
 ```
 
+<!--- Educational value: creating geometry with textures --->
 ### Creating the Earth
 _Earth.tsx_
 ```ts
@@ -48,6 +49,7 @@ import { Canvas } from '@react-three/fiber';
 const App = () => {
 	return (
 		<Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
+			{/* explain lighting */}
 +			<ambientLight intensity={3} />
 +			<Earth />
 +			<OrbitControls
@@ -63,7 +65,16 @@ const App = () => {
 };
 ```
 
+<!--- Educational value: raycasting and interacting with 3D objects --->
+### Satellite Interactivity
+_SatelliteRaycaster.tsx_
+```ts
+
+```
+
+
 ### Extra Sauce
+<!--- Educational value: shaders --->
 #### Day/Night Cycle Shader
 _Earth.tsx_
 ```diff
@@ -97,6 +108,7 @@ const Earth = () => {
 export default Earth;
 ```
 
+<!--- Educational value: none really, just cool. Line rendering I guess? --->
 #### Geostationary Orbit Line
 _GeoOrbitLineRenderer.constants.tsx_
 ```ts
@@ -108,7 +120,7 @@ export const SEGMENTS = 128;
 ```
 _GeoOrbitLineRenderer.tsx_
 ```ts
-import { Line } from '@react-three.drei';
+import { Line } from '@react-three/drei';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { GEO_RADIUS, SEGMENTS } from './GeoOrbitLineRenderer.constants';
